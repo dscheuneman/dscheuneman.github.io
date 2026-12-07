@@ -1,5 +1,14 @@
+# Build output and dependencies (node_modules is an empty Docker mountpoint on the host)
 node_modules/
 _site/
 .cache/
+
+# Claude Code local settings
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# OS / editor
 .DS_Store
+.vscode/
 *.log
