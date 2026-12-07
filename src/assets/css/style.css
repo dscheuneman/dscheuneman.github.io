@@ -1,19 +1,13 @@
-/* Placeholder styling — the real design comes later. */
 :root {
   --bg: #fbfaf7;
   --text: #2a2723;
   --muted: #6b655c;
-  --accent: #5b6b4a;
-  --rule: #e4e0d8;
-  --measure: 38rem;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #1b1a18;
     --text: #e9e5dd;
     --muted: #a39d92;
-    --accent: #a9bb93;
-    --rule: #34312c;
   }
 }
 
@@ -23,31 +17,27 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 1.125rem/1.65 Georgia, "Iowan Old Style", serif;
+  font: 1.125rem/1.6 Georgia, "Iowan Old Style", serif;
 }
 
-.site-header, main, .site-footer {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 0 1rem;
+main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
 }
 
-.site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--rule);
+h1 {
+  margin: 0;
+  font-weight: normal;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  letter-spacing: 0.01em;
 }
-.site-name { font-weight: bold; text-decoration: none; color: var(--text); }
-nav a { margin-left: 1rem; }
 
-a { color: var(--accent); }
-
-.site-footer {
-  margin-top: 4rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--rule);
+.tagline {
+  margin: 0.5rem 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-style: italic;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
 }
