@@ -1,0 +1,33 @@
+<!doctype html>
+{#- Layout for every page except the home page: compact top bar, then one reading column.
+    Menu items come from src/_data/nav.json, e.g. [{"title": "About", "url": "/about/"}].
+    Use it with `layout: page.njk` and a `title:` in the page's front matter. -#}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}Rev. David Scheuneman</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="who" href="/">
+        <img class="avatar" src="/assets/img/portrait-placeholder.svg" alt="" width="44" height="44">
+        <b>Rev. David Scheuneman</b>
+      </a>
+      {% if nav.length %}
+      <nav aria-label="Main">
+        {% for item in nav %}<a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    {% if title %}<h1 class="page-title">{{ title }}</h1>{% endif %}
+    {{ content | safe }}
+  </main>
+</body>
+</html>

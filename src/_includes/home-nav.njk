@@ -1,0 +1,7 @@
+{#- Home page menu bar. index.md includes it right after the masthead,
+    so page copy can follow it. Items come from src/_data/nav.json. -#}
+{% if nav.length %}
+<nav class="home-nav" aria-label="Main">
+  {% for item in nav %}<a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+</nav>
+{% endif %}
